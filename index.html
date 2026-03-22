@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d0620">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>テラ川収支帳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>&#127920; テラ川収支帳</h1>
+    </header>
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <div class="reaction-area" id="reaction-area">
+        <img id="reaction-img" src="" alt="" class="reaction-img hidden">
+        <p id="reaction-msg" class="reaction-msg"></p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">今日</span>
+          <span class="stat-value" id="stat-today">±0円</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">今月</span>
+          <span class="stat-value" id="stat-month">±0円</span>
+        </div>
+        <div class="stat-card wide">
+          <span class="stat-label">累計</span>
+          <span class="stat-value large" id="stat-total">±0円</span>
+          <span class="stat-sub" id="stat-badge"></span>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="switchPage('input')">今日の収支を入力する</button>
+    </section>
+
+    <!-- INPUT -->
+    <section class="page" id="page-input">
+      <form id="record-form" class="record-form">
+        <div class="form-group">
+          <label>日付</label>
+          <input type="date" id="f-date" required>
+        </div>
+        <div class="form-group">
+          <label>ホール名</label>
+          <input type="text" id="f-hall" placeholder="例: マルハン立石店">
+        </div>
+        <div class="form-group">
+          <label>機種名</label>
+          <input type="text" id="f-machine" placeholder="例: 北斗無双">
+        </div>
+        <div class="form-group">
+          <label>投資額 (円)</label>
+          <input type="number" id="f-invest" placeholder="0" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>回収額 (円)</label>
+          <input type="number" id="f-recover" placeholder="0" min="0" required>
+        </div>
+        <div class="profit-preview-box">
+          <span class="stat-label">差引</span>
+          <span id="profit-preview" class="profit-preview-value">±0円</span>
+        </div>
+        <div class="form-group">
+          <label>メモ</label>
+          <textarea id="f-memo" placeholder="今日の一言..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">記録する</button>
+      </form>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page" id="page-history">
+      <div id="history-list" class="history-list"></div>
+      <p id="history-empty" class="empty-msg" style="display:none">記録がありません</p>
+    </section>
+
+    <!-- GRAPH -->
+    <section class="page" id="page-graph">
+      <div class="chart-wrap">
+        <canvas id="monthly-chart"></canvas>
+      </div>
+      <div id="machine-ranking" class="ranking-box"></div>
+    </section>
+
+    <!-- NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="home">
+        <span class="nav-icon">&#8962;</span>
+        <span class="nav-label">ホーム</span>
+      </button>
+      <button class="nav-btn" data-page="input">
+        <span class="nav-icon">&#43;</span>
+        <span class="nav-label">入力</span>
+      </button>
+      <button class="nav-btn" data-page="history">
+        <span class="nav-icon">&#9776;</span>
+        <span class="nav-label">履歴</span>
+      </button>
+      <button class="nav-btn" data-page="graph">
+        <span class="nav-icon">&#9641;</span>
+        <span class="nav-label">グラフ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 大負け全画面演出 -->
+  <div id="lose-overlay" class="lose-overlay hidden">
+    <img src="assets/lose.jpg" alt="テラ川さん">
+    <p class="overlay-msg">・・・</p>
+    <p class="overlay-hint">タップで閉じる</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
