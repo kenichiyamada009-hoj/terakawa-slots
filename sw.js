@@ -1,4 +1,4 @@
-const CACHE = 'terakawa-v1';
+const CACHE = 'terakawa-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,8 @@ const ASSETS = [
   './app.js',
   './assets/win.jpg',
   './assets/lose.jpg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
 ];
 
 self.addEventListener('install', e => {
